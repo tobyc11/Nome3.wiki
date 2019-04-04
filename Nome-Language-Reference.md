@@ -1,7 +1,5 @@
 # Generators
 
-Generators usually have the general format of `id` `necessary parameters` `optional parameters`.
-
 `point id (x y z) endpoint`
 
 Defines a point at the specified location.
