@@ -38,4 +38,4 @@ Defines a bezier curve from a list of control points.
 
 `bspline{order} id ( point_idlist ) [closed] slices numSlices endbspline{order}`
 
-Defines a B-spline from a list of control points; you can optionally make it closed.
+Defines a B-spline from a list of control points; you can optionally make it closed. Please replace `{order}` with an integer.
