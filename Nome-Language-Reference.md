@@ -37,9 +37,10 @@ mesh id
 endmesh
 ```
 
-Also creates a collection of faces. Faces in a mesh can then be referred to in the rest
-of the program via a hierarchical name: `id.faceId`, where id is the id of the mesh and faceId is the id of
-the face in the mesh. Variable names must be unique within a mesh.
+Also creates a collection of faces, which can optionally be colored. Faces in a mesh can then be referred to in the rest of the program via a hierarchical name: `id.faceId`. Variable names must be unique within a mesh.
+* `faceId`: the name of the face
+* `point_idlist`: a list of points of the form `point1 point2 ...`
+* `surface_id`: the surface color
 
 ### Circle
 
@@ -114,6 +115,9 @@ endgroup
 
 Defines a collection of instances of primitive objects or other groups. Groups are the most
 general construct to introduce hierarchy into the shape description.
+* `id`: the name of the instance
+* `object_id`: the name of the object to be instantiated
+* `surface_id`: the surface color
 
 # Numerical Parameters and Sliders
 
@@ -133,3 +137,31 @@ Allows the user to change any numerical value in the NOME file through a slider 
 * `start`: the lower bound of the slider
 * `end`: the upper bound of the slider
 * `stepSize`: the incremental step size of the slider
+
+# Settings
+
+### Background/Foreground
+
+`background surface surface_id endbackground`
+
+Defines a color for the background of the scene in the GUI.
+* `surface_id`: the desired color
+
+
+`foreground surface surface_id endforeground`
+
+Defines a color for the foreground of the scene in the GUI.
+* `surface_id`: the desired color
+
+### Inside/Outside Faces
+
+`insidefaces surface surface_id endinsidefaces`
+
+Defines a color for the inside of the faces.
+* `surface_id`: the desired color  
+  
+`outsidefaces surface surface_id endoutsidefaces`
+
+Defines a color for the outside of the faces.
+* `surface_id`: the desired color
+ 
