@@ -1,47 +1,135 @@
 # Generators
 
+### Point
+
 `point id (x y z) endpoint`
 
-Defines a point at the specified location.
+Defines a point at the specified `x`, `y`, and `z` coordinates.
 
-`polyline id (point1 point2 point3...) [closed] endpolyline`
+### Polyline
 
-Define a polyline from a list of points; you can optionally make it closed, i.e., the last point connects back to the first.
+`polyline id ( point_idlist ) [closed] endpolyline`
 
-`face id (point1 point2 point3...) [surface surface_id] endface`
+Define a polyline, a chain of piecewise linear segments. You can optionally make it closed, i.e., the last point connects back to the first.
+* `point_idlist`: a list of points of the form `point1 point2 ...`
 
-Define a face from a list of points; front face uses counter clockwise winding.
+### Face
+
+`face id (point_idlist) [surface surface_id] endface`
+
+Define a face from a list of points. Front face uses counter clockwise winding. Optionally colored.
+* `point_idlist`: a list of points of the form `point1 point2 ...`
+* `surface_id`: the name of the surface color
+
+### Object
 
 `object id (face1 face2 polyline3...) endobject`
 
 Define a mesh from a list of faces and polylines.
 
-`mesh id face...endface face...endface endmesh`
+### Mesh
 
-This is similar to the object generator, except you get to define inlined faces.
+```
+mesh id
+ face faceId1 ( point_idlist1 ) [surface surface_id1] endface
+ ...
+ face faceIdN ( point_idlistN ) [surface surface_idN] endface
+endmesh
+```
+
+Also creates a collection of faces. Faces in a mesh can then be referred to in the rest
+of the program via a hierarchical name: `id.faceId`, where id is the id of the mesh and faceId is the id of
+the face in the mesh. Variable names must be unique within a mesh.
+
+### Circle
 
 `circle id (n ro) endcircle`
 
-Defines a circle with `n` line segments and `ro` radius.
+Defines a circle.
+* `n`: the number of line segments
+* `ro`: the radius
+
+### Funnel
 
 `funnel id (n ro ratio h) endfunnel`
 
-Defines a funnel with `n` sides, `ro` radius. `ratio` specifies the ratio between the top ring and the bottom ring, and `h` is the height.
+Defines a funnel.
+* `n`: the number of sides
+* `ro`: the radius 
+* `ratio`: the ratio between the top ring and the bottom ring
+* `h`: the height
+
+### Tunnel
 
 `tunnel id (n ro ratio h) endtunnel`
 
-Defines a tunnel with `n` sides, `ro` radius. `ratio` specifies the ratio between the two rings at the ends and the middle ring, and `h` is the height.
+Defines a tunnel.
+* `n`: the number of sides
+* `ro`: the radius 
+* `ratio`: the ratio between the two rings at the ends and the middle ring
+* `h`: the height
+
+### Bezier Curve
 
 `beziercurve id ( point_idlist ) slices numSlices endbeziercurve`
 
-Defines a bezier curve from a list of control points.
+Defines a Bezier curve.
+* `point_idlist`: a list of control points of the form `point1 point2 ...`
+* `numSlices`: the number of slices by which the Bezier curve is sampled
+
+### B-Spline
 
 `bspline{order} id ( point_idlist ) [closed] slices numSlices endbspline{order}`
 
-Defines a B-spline from a list of control points; you can optionally make it closed. Please replace `{order}` with an integer.
+Defines a B-spline.
+* `{order}`: an integer that specifies the B-spline's order to be `{order}` - 1
+* `point_idlist`: a list of control pointss of the form `point1 point2 ...`
+* `numSlices`: the number of slices by which the Bezier curve is sampled.
 
 # Scene Graph
 
-`instance name generator_or_group rotate (x y z) (degree) scale (x y z) translate (x y z) endinstance`
+### Instance
 
-`group name instance...endinstance endgroup`
+`instance name generator_or_group [rotate (x y z) (degree)] [scale (x y z)] [translate (x y z)] endinstance`
+
+Creates an instance of geometry. You can optionally rotate, scale, or translate the instance.
+* `mesh_id`:  the name of the primitive object or group that will be instantiated
+* `degree`: the angle of rotation on the axes specified
+
+### Surface
+
+`surface id (r g b) endsurface`
+
+Defines a surface color. `r`, `g`, and `b` specify the RGB values of the color in the range [0, 1]
+
+### Group
+
+```
+group id
+ instance id1 object_id1 [surface surface_id] endinstance
+ ...
+ instance idN object_idN [surface surface_id] endinstance
+endgroup
+```
+
+Defines a collection of instances of primitive objects or other groups. Groups are the most
+general construct to introduce hierarchy into the shape description.
+
+# Numerical Parameters and Sliders
+
+### Bank
+
+```
+bank bankID  
+ set setID1 value1 start1 end1 stepSize1  
+ ...  
+ set setIDN valueN startN endN stepSizeN  
+endbank
+```
+
+Allows the user to change any numerical value in the NOME file through a slider in the GUI.  
+* `setID`: the variable to be parameterized
+* `value`: the initial value of the slider
+* `start`: the lower bound of the slider
+* `end`: the upper bound of the slider
+* `stepSize`: the incremental step size of the slider
