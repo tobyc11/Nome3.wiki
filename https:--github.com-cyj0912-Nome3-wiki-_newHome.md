@@ -1,5 +1,7 @@
 Welcome to the Nome3 wiki!
 
+The compilation prerequisite list below is more up-to-date than the one in COMPILE.md, so please refer to it below.
+
 ### Compile prerequisites
 - C/C++ compiler
 - CMake
