@@ -11,7 +11,10 @@ The compilation prerequisite list below is more up-to-date than the one in COMPI
 - OpenMesh-devel
 - libuuid-devel (for ANTLR C++ runtime)
 
+### Dealing with CMake complaints
 Most likely, CMake is going to complain about `Could NOT find ANTLR (missing: ANTLR_EXECUTABLE)`. If this happens, you just need to manually set `ANTLR_EXECUTABLE=<path to antlr-4.8-complete.jar>`. You can either manually edit the `CMakeCache.txt` file under your build directory, or pass it as a command line argument to CMake.
+
+Upon your first run of CMake, it may complain about `Foundation does not contain a CMakeLists.txt file.` This is because when you clone the repository, git does not by default clone all the submodules, so the Foundation subfolder is empty by default. You can either reclone the repo with `git clone --recursive` or run `git submodule update --init --recursive`. If you have further questions, read the top portion of this short tutorial on git submodules - https://www.vogella.com/tutorials/GitSubmodules/article.html.
 
 #### Fedora package list for the aforementioned reprequisites
 gcc-c++
