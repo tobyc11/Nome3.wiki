@@ -1,0 +1,3 @@
+ - https://repology.org/project/openmesh/versions
+ - https://repology.org/project/pugixml/versions
+ - https://repology.org/project/qt/versions
